@@ -16,8 +16,8 @@
   box-sizing: border-box;
   font-size: 2vh;
   font-weight: bold;
-  height: calc(2vh + 2px);
-  line-height: calc(2vh + 2px);
+  height: 2vh;
+  line-height: 2vh;
   text-align: center;
   width: 2vh;
 }
@@ -40,10 +40,6 @@
 
 .logo {
   animation: logo-spin infinite 20s linear;
-}
-
-.count {
-  animation: logo-spin infinite 1s linear;
 }
 
 @keyframes logo-spin {

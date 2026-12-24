@@ -1,6 +1,6 @@
 /*
 JavaScript Maze
-By Bob Hwang
+By afrontend
 https://github.com/afrontend/fp-maze-game
 */
 
@@ -33,7 +33,7 @@ const createItem = () => ({
   links: null,
   visited: false,
   willVisit: false,
-  wall: {
+  passage: {
     up: false,
     right: false,
     down: false,
@@ -52,14 +52,11 @@ const addPos = (panel) => {
 }
 
 const addStartItem = (panel) => {
-  const startItem = panel[0][20];
+  const startPos = { row: 0, col: Math.floor(CONFIG.columns / 2) };
+  const startItem = getItem(panel, startPos);
   startItem.willVisit = true;
   startItem.depth = 1;
   startItem.mark = 'S';
-  startItem.pos = {
-    row: 0,
-    col: 20
-  };
   startItem.color = getColor(startItem);
   return panel;
 };
@@ -131,9 +128,9 @@ const markTree = (panel) => {
       item.visited !== true && item.willVisit !== true
     ));
     _.each(curItem.links, (pos) => {
-      curItem.wall[pos.direction] = true;
+      curItem.passage[pos.direction] = true;
       const nextItem = getItem(panel, pos);
-      nextItem.wall[pos.rDirection] = true;
+      nextItem.passage[pos.rDirection] = true;
       nextItem.willVisit = true;
       nextItem.color = getColor(nextItem);
       nextItem.depth = curItem.depth + 1;

@@ -17,14 +17,14 @@
     "react",
     "maze"
   ],
-  "author": "<autoscripts@gmail.com>",
+  "author": "afrontend",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/afrontend/fp-maze-game/issues"
   },
   "private": true,
   "dependencies": {
-    "keyboard-handler": "^2.0.0",
+    "lodash": "^4.18.1",
     "react": "^16.12.0",
     "react-dom": "^16.12.0",
     "react-scripts": "^5.0.1"

@@ -1,6 +1,6 @@
 /*
 JavaScript Maze
-By Bob Hwang
+By afrontend
 https://github.com/afrontend/fp-maze-game
 */
 
@@ -12,19 +12,19 @@ import {
   joinPathPanel
 } from './fp-maze';
 
-const getWallClassName = props => {
+const getPassageClassName = props => {
   const className = ['block'];
-  if (props.wall) {
-    if (props.wall.up) className.push('up');
-    if (props.wall.right) className.push('right');
-    if (props.wall.down) className.push('down');
-    if (props.wall.left) className.push('left');
+  if (props.passage) {
+    if (props.passage.up) className.push('up');
+    if (props.passage.right) className.push('right');
+    if (props.passage.down) className.push('down');
+    if (props.passage.left) className.push('left');
   }
   return className.join(' ');
 };
 
 const Block = props => (
-  <div className={getWallClassName(props.item)} style={{backgroundColor: props.color}}>
+  <div className={getPassageClassName(props.item)} style={{backgroundColor: props.color}}>
     {props.children}
   </div>
 );
